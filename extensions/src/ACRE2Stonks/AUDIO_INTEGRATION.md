@@ -37,3 +37,7 @@ publish/playback interception are also pending.
 ## Packet processing boundary
 
 `AudioPacketProcessor.h` now provides `processAudioPacket(packet, length, processor, response)`, composing binary decoding, the portable processing dispatcher, and binary output encoding. `stonks_audio_packet_test.cpp` covers the entire in-memory path and malformed packet handling on Linux and Windows. The Windows `stonks-rr-host` source includes and constructs `TreAudioProcessor` to expose integration compile errors in the host build. **No audio pipe is accepting packets yet**, and neither the real SoundEngine behavior nor correct speaker layout/multi-peer mixing has been verified.
+
+## Windows PCM pipe server (disabled)
+
+`WindowsAudioPipe.h` implements a byte-mode Windows named-pipe listener, bounded length-prefixed PCM reads, `processAudioPacket` dispatch, and PCM response writes. It is intentionally **not started by `stonks-rr-host`**: it currently lacks a session-bound authentication handshake, a restrictive pipe security descriptor, timeouts, and multi-peer audio synchronization. Starting it as-is would permit untrusted local clients to submit audio. Implement and test authentication before enabling it. The host still has no live PCM processing loop.
