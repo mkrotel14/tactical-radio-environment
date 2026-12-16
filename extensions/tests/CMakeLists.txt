@@ -56,3 +56,8 @@ set_target_properties(tre_perf PROPERTIES FOLDER Tests)
 add_executable(stonks_participant_registry_test stonks_participant_registry_test.cpp)
 target_compile_features(stonks_participant_registry_test PRIVATE cxx_std_17)
 set_target_properties(stonks_participant_registry_test PROPERTIES FOLDER Tests)
+
+# Pure C++ wire framing checks, independent of TeamSpeak and Windows audio.
+add_executable(stonks_control_frame_test stonks_control_frame_test.cpp)
+target_compile_features(stonks_control_frame_test PRIVATE cxx_std_17)
+set_target_properties(stonks_control_frame_test PROPERTIES FOLDER Tests)
