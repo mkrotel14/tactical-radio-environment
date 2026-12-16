@@ -29,3 +29,7 @@ testable boundary for the first integration.
 Linux TRE still requires a platform port of Windows-specific engine and audio
 dependencies. The Arma/Proton boundary, LiveKit subscriptions and microphone
 publish/playback interception are also pending.
+
+## Concrete TRE adapter
+
+`TreAudioProcessor.h` now implements `AudioProcessor` by calling the existing `AudioBridge.h` wrappers around `CSoundEngine` callbacks. This is source-level wiring only: it has not been built or invoked by `stonks-rr-host`. The mixer currently receives a placeholder speaker mask of zero; **do not enable this adapter for production audio** until channel layout and correct multi-peer accumulation are implemented. The portable fake-processor test does not validate TRE DSP behavior.
