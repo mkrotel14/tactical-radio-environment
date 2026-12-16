@@ -2,6 +2,7 @@
 #include "StonksClient.h"
 #include "StonksCommandServer.h"
 #include "LocalPipe.h"
+#include "TreAudioProcessor.h"
 
 #include <cstdint>
 #include <cstdlib>
@@ -71,6 +72,10 @@ int main(int argc, char **argv) {
         return 1;
     }
     client->start(id);
+    // Construct the concrete adapter in the real host build. Audio IPC is
+    // intentionally not enabled until the endpoint is authenticated.
+    stonks_rr::TreAudioProcessor treAudioProcessor;
+    (void)treAudioProcessor;
     std::cout << "TRE host connected to authenticated local IPC." << std::endl;
     // Remote commands remain disabled until LiveKit sender identities are verified.
     std::string message;
