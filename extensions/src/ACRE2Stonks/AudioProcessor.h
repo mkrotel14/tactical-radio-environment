@@ -30,7 +30,8 @@ inline bool processAudioFrame(const AudioFrame &input, AudioProcessor &processor
     bool success = false;
     switch (input.route) {
     case AudioRoute::remotePcmToTre:
-        success = processor.processRemote(input.treId, result.samples.data(), frames, result.channels);
+        success = processor.processRemote(input.treId, result.samples.data(), frames, result.channels) &&
+            processor.mix(result.samples.data(), frames, result.channels);
         result.route = AudioRoute::mixedPcmFromTre;
         result.treId = 0;
         break;
