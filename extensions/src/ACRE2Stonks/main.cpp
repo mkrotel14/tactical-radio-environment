@@ -33,14 +33,14 @@ int main(int argc, char **argv) {
 
     const char *token = std::getenv("STONKS_RR_IPC_TOKEN");
     if (!token || std::string(token).size() < 32) {
-        std::cerr << "Missing STONKS_RR_IPC_TOKEN (minimum 32 bytes)\\n";
+        std::cerr << "Missing STONKS_RR_IPC_TOKEN (minimum 32 bytes)\n";
         return 2;
     }
     stonks_rr::LocalPipe pipe;
-    const std::string pipeName = "\\\\\\\\.\\\\pipe\\\\stonks_rr_control" ACRE_PIPE_SUFFIX;
+    const std::string pipeName = R"(\\.\pipe\stonks_rr_control)" ACRE_PIPE_SUFFIX;
     std::cout << "Waiting for authenticated Stonks RR client on " << pipeName << std::endl;
     if (!pipe.listen(pipeName) || !pipe.authenticate(token)) {
-        std::cerr << "Stonks RR local IPC authentication failed\\n";
+        std::cerr << "Stonks RR local IPC authentication failed\n";
         return 1;
     }
     auto *client = new stonks_rr::StonksClient();
