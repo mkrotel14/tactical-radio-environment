@@ -1,8 +1,11 @@
 #include "Engine.h"
 #include "StonksClient.h"
 #include "StonksCommandServer.h"
+#include "LocalPipe.h"
 
 #include <cstdint>
+#include <cstdlib>
+#include <memory>
 #include <iostream>
 #include <string>
 
@@ -29,10 +32,31 @@ int main(int argc, char **argv) {
         return 2;
     }
 
+    const char *token = std::getenv("STONKS_RR_IPC_TOKEN");
+    if (!token || std::string(token).size() < 32) {
+        std::cerr << "Missing STONKS_RR_IPC_TOKEN (minimum 32 bytes)\\n";
+        return 2;
+    }
+    stonks_rr::LocalPipe pipe;
+    const std::string pipeName = "\\\\\\\\.\\\\pipe\\\\stonks_rr_control" ACRE_PIPE_SUFFIX;
+    std::cout << "Waiting for authenticated Stonks RR client on " << pipeName << std::endl;
+    if (!pipe.listen(pipeName) || !pipe.authenticate(token)) {
+        std::cerr << "Stonks RR local IPC authentication failed\\n";
+        return 1;
+    }
     auto *client = new stonks_rr::StonksClient();
     client->setSession(argv[2], argv[3]);
     auto *server = new stonks_rr::StonksCommandServer(
-        [](const std::string &) { return false; });
+        [&pipe, id](const std::string &command) {
+            std::string json = "{\\\"type\\\":\\\"remote_command\\\",\\\"epoch\\\":1,\\\"sender_tre_id\\\":" +
+                std::to_string(id) + ",\\\"payload\\\":[";
+            for (std::size_t i = 0; i < command.size(); ++i) {
+                if (i) json += ",";
+                json += std::to_string(static_cast<unsigned char>(command[i]));
+            }
+            json += "]}";
+            return pipe.send(json);
+        });
 
     auto *engine = CEngine::getInstance();
     if (!engine || engine->initialize(client, server,
