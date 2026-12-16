@@ -76,7 +76,14 @@ jobs:
     - name: Configure test build
       run: cmake -S extensions -B build-test -A ${{ matrix.arch }} -DTRE_TEST_BUILD=ON
     - name: Build test DLLs
-      run: cmake --build build-test --config RelWithDebInfo --parallel --target Arma2TS ACRE2TS ACRE2Steam ts_host tre_audio_lab tre_presence_test tre_message_test tre_propagation_test tre_jamming_test acre acre_map_test mapgen Wav2B64
+      run: cmake --build build-test --config RelWithDebInfo --parallel --target Arma2TS ACRE2TS ACRE2Steam ts_host tre_audio_lab tre_presence_test tre_message_test tre_propagation_test tre_jamming_test stonks_control_frame_test stonks_participant_registry_test stonks-rr-host acre acre_map_test mapgen Wav2B64
+    - name: Run Stonks RR control and registry tests
+      shell: pwsh
+      run: |
+        & "build-test/bin/RelWithDebInfo/stonks_control_frame_test.exe"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & "build-test/bin/RelWithDebInfo/stonks_participant_registry_test.exe"
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     - name: Run extension tests
       run: python -I extensions/tests/run_tests.py build-test
     - name: Configure release build
