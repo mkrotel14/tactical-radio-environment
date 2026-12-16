@@ -33,3 +33,7 @@ publish/playback interception are also pending.
 ## Concrete TRE adapter
 
 `TreAudioProcessor.h` now implements `AudioProcessor` by calling the existing `AudioBridge.h` wrappers around `CSoundEngine` callbacks. This is source-level wiring only: it has not been built or invoked by `stonks-rr-host`. The mixer currently receives a placeholder speaker mask of zero; **do not enable this adapter for production audio** until channel layout and correct multi-peer accumulation are implemented. The portable fake-processor test does not validate TRE DSP behavior.
+
+## Packet processing boundary
+
+`AudioPacketProcessor.h` now provides `processAudioPacket(packet, length, processor, response)`, composing binary decoding, the portable processing dispatcher, and binary output encoding. `stonks_audio_packet_test.cpp` covers the entire in-memory path and malformed packet handling on Linux and Windows. The Windows `stonks-rr-host` source includes and constructs `TreAudioProcessor` to expose integration compile errors in the host build. **No audio pipe is accepting packets yet**, and neither the real SoundEngine behavior nor correct speaker layout/multi-peer mixing has been verified.
