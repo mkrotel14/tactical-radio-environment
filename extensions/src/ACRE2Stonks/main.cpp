@@ -9,8 +9,7 @@
 #include <iostream>
 #include <string>
 
-// A standalone TRE process. The IPC callback is deliberately fail-closed until
-// a locally authenticated Stonks transport is connected.
+// A standalone TRE process. The The local pipe is authenticated before TRE starts.
 #ifndef ACRE_PIPE_SUFFIX
 #define ACRE_PIPE_SUFFIX ""
 #endif
@@ -72,9 +71,14 @@ int main(int argc, char **argv) {
         return 1;
     }
     client->start(id);
-    std::cout << "TRE host started; authenticated IPC transport not connected. Press Enter to stop.\n";
-    std::string line;
-    std::getline(std::cin, line);
+    std::cout << "TRE host connected to authenticated local IPC." << std::endl;
+    // Remote commands remain disabled until LiveKit sender identities are verified.
+    std::string message;
+    while (pipe.read(message)) {
+        if (message == R"({"type":"hello","version":1})") {
+            pipe.send(message);
+        }
+    }
     client->stop();
     engine->stop();
     return 0;
