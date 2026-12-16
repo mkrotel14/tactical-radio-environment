@@ -4,7 +4,9 @@ on:
   push:
     paths:
       - 'extensions/src/ACRE2Stonks/AudioWire.h'
+      - 'extensions/src/ACRE2Stonks/AudioProcessor.h'
       - 'extensions/tests/stonks_audio_wire_test.cpp'
+      - 'extensions/tests/stonks_audio_processor_test.cpp'
       - '.github/workflows/stonks-rr-wire.yml'
   pull_request:
     paths:
@@ -31,6 +33,8 @@ jobs:
         run: |
           g++ -std=c++17 -Wall -Wextra -Werror extensions/tests/stonks_audio_wire_test.cpp -o stonks_audio_wire_test
           ./stonks_audio_wire_test
+          g++ -std=c++17 -Wall -Wextra -Werror extensions/tests/stonks_audio_processor_test.cpp -o stonks_audio_processor_test
+          ./stonks_audio_processor_test
       - name: Compile and test portable C++ codec (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -38,4 +42,8 @@ jobs:
           clang++ -std=c++17 -Wall -Wextra -Werror extensions/tests/stonks_audio_wire_test.cpp -o stonks_audio_wire_test.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           ./stonks_audio_wire_test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          clang++ -std=c++17 -Wall -Wextra -Werror extensions/tests/stonks_audio_processor_test.cpp -o stonks_audio_processor_test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./stonks_audio_processor_test.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
