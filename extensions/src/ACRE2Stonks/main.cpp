@@ -3,6 +3,7 @@
 #include "StonksCommandServer.h"
 #include "LocalPipe.h"
 #include "TreAudioProcessor.h"
+#include "WindowsAudioPipe.h"
 
 #include <cstdint>
 #include <cstdlib>
