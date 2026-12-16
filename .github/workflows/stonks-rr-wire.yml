@@ -1,0 +1,41 @@
+name: Stonks RR portable wire codec
+
+on:
+  push:
+    paths:
+      - 'extensions/src/ACRE2Stonks/AudioWire.h'
+      - 'extensions/tests/stonks_audio_wire_test.cpp'
+      - '.github/workflows/stonks-rr-wire.yml'
+  pull_request:
+    paths:
+      - 'extensions/src/ACRE2Stonks/AudioWire.h'
+      - 'extensions/tests/stonks_audio_wire_test.cpp'
+      - '.github/workflows/stonks-rr-wire.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  codec:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and test portable C++ codec (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          g++ -std=c++17 -Wall -Wextra -Werror extensions/tests/stonks_audio_wire_test.cpp -o stonks_audio_wire_test
+          ./stonks_audio_wire_test
+      - name: Compile and test portable C++ codec (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          cl /nologo /std:c++17 /W4 /WX /EHsc extensions/tests/stonks_audio_wire_test.cpp /Fe:stonks_audio_wire_test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          ./stonks_audio_wire_test.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
