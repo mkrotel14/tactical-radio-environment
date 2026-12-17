@@ -1,10 +1,10 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Handles the return of the current plugin version from TeamSpeak. Displays messages to the player if any of the versions do not match.
+ * Checks the voice client's reported TRE version and warns the player if the versions do not match.
  *
  * Arguments:
- * 0: TeamSpeak plugin version <STRING>
+ * 0: Voice client's TRE version <STRING>
  *
  * Return Value:
  * Handled <BOOL>
@@ -30,12 +30,12 @@ if (GVAR(pluginVersion) != QUOTE(VERSION_PLUGIN)) then {
 
 if (!ACRE_SPIT_VERSION && {!isNil "ACRE_FULL_SERVER_VERSION"}) then {
     ACRE_SPIT_VERSION = true;
-    INFO_3("Version information. Plugin: %1 - Client: %2 - Server: %3",GVAR(pluginVersion),QUOTE(VERSION_STR),ACRE_FULL_SERVER_VERSION);
+    INFO_3("Version information. Voice client: %1 - Game client: %2 - Game server: %3",GVAR(pluginVersion),QUOTE(VERSION_STR),ACRE_FULL_SERVER_VERSION);
 };
 
 if (_warn) then {
     ACRE_HAS_WARNED = true;
-    ERROR_WITH_TITLE_3("Mismatched TeamSpeak plugin or mod versions!","\nTeamSpeak plugin version: %1\nYour version: %2\nServer version: %3",GVAR(pluginVersion),QUOTE(VERSION_STR),ACRE_FULL_SERVER_VERSION);
+    ERROR_WITH_TITLE_3("TRE version mismatch!","\nVoice client: %1\nGame client: %2\nGame server: %3",GVAR(pluginVersion),QUOTE(VERSION_STR),ACRE_FULL_SERVER_VERSION);
 } else {
     if (ACRE_HAS_WARNED) then {
         ACRE_HAS_WARNED = false;

@@ -28,6 +28,7 @@
                 VALUE "ProductVersion",       ACRE_VERSION
                 VALUE "LegalCopyright",       ACRE_COPYRIGHT
                 VALUE "Build Date",           "@ACRE_BUILDSTAMP@"
+                @TRE_RR_BUILD_RESOURCE@
             END
         END
 

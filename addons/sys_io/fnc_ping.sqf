@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Creates a loop to send periodic messages to the TeamSpeak plugin (via the tre_arma extension) to indicate that the game is still connected.
+ * Sends periodic pings through tre_arma to check that the voice connection is still active.
  *
  * Arguments:
  * None
@@ -17,7 +17,7 @@
 
 DFUNC(pingFunc) = {
     if (GVAR(serverStarted)) then {
-        LOG("ARMA2 TO TS3: PING!");
+        LOG("Checking voice connection: ping.");
         // diag_log text format["%1 TRE: ping!", diag_tickTime];
         "ping:" call FUNC(sendMessage);
         if (diag_tickTime - GVAR(pongTime) > 10) then {

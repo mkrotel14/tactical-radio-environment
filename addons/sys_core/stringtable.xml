@@ -415,7 +415,7 @@
             <Turkish>Kulaklık Takıldı</Turkish>
         </Key>
         <Key ID="STR_TRE_sys_core_hrtf_description">
-            <English>For headphones: voices around you sound like they come from where the person is (in front, behind, above, below, right next to your ear) instead of only from the left or right, and the space around you (room, street, open field) adds its echo. Turn off for loudspeakers or surround sound, and turn off TeamSpeak's and Windows' own 3D sound (for example Windows Sonic).</English>
+            <English>For headphones: voices around you sound like they come from where the person is (in front, behind, above, below, right next to your ear) instead of only from the left or right, and the space around you (room, street, open field) adds its echo. Turn off for loudspeakers or surround sound, and turn off other 3D audio effects (for example Windows Sonic).</English>
         </Key>
         <Key ID="STR_TRE_sys_core_hrtf_displayName">
             <English>3D Headphone Audio</English>
@@ -506,7 +506,7 @@
             <English>Battlefield sound on the radio: level</English>
         </Key>
         <Key ID="STR_TRE_sys_core_radioBackground_description">
-            <English>When a player talks on a radio, the sound of the battlefield around them (gunfire, explosions, engines, rotors) comes through with their voice, as their microphone would pick it up. Players standing next to them do not hear it twice. Needs Windows 11 (or Windows 10 build 20348 and newer) on the talker's computer and a TeamSpeak channel with Opus Voice quality 5 or higher (or Opus Music 3 or higher). Paused while the talker has the map, a menu, Zeus or the arsenal open, and while music plays.</English>
+            <English>When a player talks on a radio, the sound of the battlefield around them (gunfire, explosions, engines, rotors) comes through with their voice, as their microphone would pick it up. Players standing next to them do not hear it twice. Requires support from the talker's voice client. Paused while the talker has the map, a menu, Zeus or the arsenal open, and while music plays.</English>
         </Key>
         <Key ID="STR_TRE_sys_core_radioBackground_displayName">
             <English>Battlefield sound on the radio</English>
@@ -617,53 +617,6 @@
             <Chinese>地形干擾係數</Chinese>
             <Chinesesimp>地形干扰系数</Chinesesimp>
             <Turkish>Arasi Kaynaklı Parazit Katsayısı</Turkish>
-        </Key>
-        <Key ID="STR_TRE_sys_core_ts3ChannelName_displayName">
-            <English>TeamSpeak Channel Name</English>
-            <Czech>TeamSpeak Název kanálu</Czech>
-            <French>Nom du canal TeamSpeak</French>
-            <Spanish>Nombre de canal de TeamSpeak</Spanish>
-            <Italian>Nome canale Teamspeak</Italian>
-            <Polish>Nazwa kanału TeamSpeak</Polish>
-            <Portuguese>Nome do Canal do TeamSpeak</Portuguese>
-            <Russian>Имя ТимСпик канала</Russian>
-            <German>TeamSpeak Kanalname</German>
-            <Korean>팀스피크 채널 이름</Korean>
-            <Japanese>TeamSpeak チャンネル名</Japanese>
-            <Chinese>Teamspeak頻道名稱</Chinese>
-            <Chinesesimp>Teamspeak频道名称</Chinesesimp>
-            <Turkish>TeamSpeak Kanal İsmi</Turkish>
-        </Key>
-        <Key ID="STR_TRE_sys_core_ts3ChannelPassword_displayName">
-            <English>TeamSpeak Channel Password</English>
-            <Czech>TeamSpeak Heslo kanálu</Czech>
-            <French>Mot de passe du canal TeamSpeak</French>
-            <Spanish>Contraseña del canal de TeamSpeak</Spanish>
-            <Italian>Password canale Teamspeak</Italian>
-            <Polish>Hasło kanału TeamSpeak</Polish>
-            <Portuguese>Senha do Canal do TeamSpeak</Portuguese>
-            <Russian>Пароль ТимСпик канала</Russian>
-            <German>TeamSpeak Kanalpasswort</German>
-            <Japanese>TeamSpeak チャンネルのパスワード</Japanese>
-            <Chinese>Teamspeak頻道密碼</Chinese>
-            <Chinesesimp>Teamspeak频道密码</Chinesesimp>
-            <Turkish>Teamspeak Kanal Parolası</Turkish>
-        </Key>
-        <Key ID="STR_TRE_sys_core_ts3ChannelSwitch_displayName">
-            <English>TeamSpeak Channel Switch</English>
-            <Czech>TeamSpeak Změna kanálu</Czech>
-            <French>Changer de canal TeamSpeak</French>
-            <Spanish>Cambio de canal de TeamSpeak</Spanish>
-            <Italian>Cambio canale TeamSpeak</Italian>
-            <Polish>Zmiana kanału TeamSpeak</Polish>
-            <Portuguese>Trocar para Canal do TeamSpeak</Portuguese>
-            <Russian>Смена ТимСпик канала</Russian>
-            <German>TeamSpeak Kanalwechsel</German>
-            <Korean>팀스피크 채널 변경</Korean>
-            <Japanese>TeamSpeak チャンネル切り替え</Japanese>
-            <Chinese>Teamspeak頻道切換</Chinese>
-            <Chinesesimp>Teamspeak频道切换</Chinesesimp>
-            <Turkish>TeamSpeak Kanal Değiştirmesi</Turkish>
         </Key>
         <Key ID="STR_TRE_sys_core_unconsciousMute_description">
             <English>Unconscious players (vanilla revive, ACE Medical, KAT Advanced Medical) cannot talk, neither directly nor on the radio. They can still hear.</English>

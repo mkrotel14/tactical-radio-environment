@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Creates a PFH to monitor the tre_arma extension's connection to the TeamSpeak plugin.
+ * Creates a PFH to monitor the tre_arma extension's connection to the voice client.
  *
  * Arguments:
  * None
@@ -57,11 +57,6 @@ DFUNC(connectionFnc) = {
                 GVAR(hasErrored) = false;
                 INFO("Pipe opened.");
                 GVAR(serverStarted) = true;
-
-                // Move TeamSpeak 3 channel if already in-game (otherwise display XEH will take care of it)
-                if (!isNull (findDisplay 46)) then {
-                    call FUNC(ts3ChannelMove);
-                };
             };
         };
     } else {

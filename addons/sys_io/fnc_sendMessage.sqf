@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Queues a message for the TeamSpeak plugin. Queued messages are handed to the tre_arma extension
+ * Queues a message for the voice client. Queued messages are handed to the tre_arma extension
  * in one batch per frame by tre_sys_io_fnc_flushMessages, keeping their order.
  *
  * Arguments:

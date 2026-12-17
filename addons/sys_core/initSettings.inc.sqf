@@ -86,39 +86,6 @@
     {["disableUnmuteClients", _this] call FUNC(setPluginSetting)}
 ] call CBA_fnc_addSetting;
 
-// Teamspeak Channel Switching
-// Switch channels
-[
-    QGVAR(ts3ChannelSwitch),
-    "CHECKBOX",
-    localize LSTRING(ts3ChannelSwitch_displayName),
-    "TRE",
-    true,
-    false,
-    {["disableTS3ChannelSwitch", _this] call FUNC(setPluginSetting)}
-] call CBA_fnc_addSetting;
-
-// Channel Name
-[
-    QGVAR(ts3ChannelName),
-    "EDITBOX",
-    localize LSTRING(ts3ChannelName_displayName),
-    "TRE",
-    "",
-    true,
-    {if (!isNull (findDisplay 46)) then {call EFUNC(sys_io,ts3ChannelMove)};}
-] call CBA_fnc_addSetting;
-
-// Channel Password
-[
-    QGVAR(ts3ChannelPassword),
-    "EDITBOX",
-    localize LSTRING(ts3ChannelPassword_displayName),
-    "TRE",
-    ["", true],
-    true,
-    {if (!isNull (findDisplay 46)) then {call EFUNC(sys_io,ts3ChannelMove)};}
-] call CBA_fnc_addSetting;
 
 // Difficulty settings
 // Interference

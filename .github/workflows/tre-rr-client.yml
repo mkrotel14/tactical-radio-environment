@@ -1,0 +1,72 @@
+name: TRE RR-only Windows game extensions
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'extensions/CMakeLists.txt'
+      - 'extensions/CMakeModules/**'
+      - 'extensions/src/ACRE2Arma/**'
+      - 'extensions/src/ACRE2Shared/**'
+      - 'extensions/src/ACRE2Core/**'
+      - 'tools/rr_candidate.py'
+      - '.github/workflows/tre-rr-client.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-rr-client:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build only the RR game DLLs with the x64 SDK and CRT
+        shell: pwsh
+        run: |
+          $build = Join-Path $env:RUNNER_TEMP 'tre-rr-pe'
+          cmake -S extensions -B $build -G 'Visual Studio 17 2022' -A x64 '-DTRE_RR_ONLY=ON'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build $build --config RelWithDebInfo --target tre-rr-client
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $stage = Join-Path $build 'rr-client'
+          $expected = @('tre_arma_x64.dll', 'tre_x64.dll')
+          $actual = @(Get-ChildItem -LiteralPath $stage -Force | Sort-Object Name | ForEach-Object Name)
+          if (($actual -join ',') -cne (($expected | Sort-Object) -join ',')) {
+            throw 'Unexpected file set in the RR-only stage'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intermediate-unaudited-rr-dlls-${{ github.sha }}
+          path: ${{ runner.temp }}/tre-rr-pe/rr-client/*.dll
+          if-no-files-found: error
+          retention-days: 1
+
+  audit-rr-client:
+    needs: build-rr-client
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: intermediate-unaudited-rr-dlls-${{ github.sha }}
+          path: ${{ runner.temp }}/tre-rr-audited
+      - name: Verify PE architecture, exports, imports and the shared build marker
+        shell: bash
+        run: |
+          if ! command -v llvm-readobj >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y llvm
+          fi
+          python3 -B tools/rr_candidate.py audit-extensions "$RUNNER_TEMP/tre-rr-audited" --source-commit "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tre-rr-only-x64-${{ github.sha }}
+          path: ${{ runner.temp }}/tre-rr-audited/*.dll
+          if-no-files-found: error
+          retention-days: 7

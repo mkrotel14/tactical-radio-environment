@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Handles ExtensionCallback events from the tre_arma extension: messages from the TeamSpeak plugin
+ * Handles ExtensionCallback events from the tre_arma extension: messages from the voice client
  * and loss of the pipe connection.
  *
  * Arguments:
@@ -33,7 +33,7 @@ if (_function == "disconnected") exitWith {
     private _msg = "Experienced a pipe error! Closing!";
     WARNING_2("%1 (%2)",_msg,_data);
     if (isMultiplayer) then {
-        [_msg] call CBA_fnc_notify;
+        [localize LSTRING(acreNotConnected)] call CBA_fnc_notify;
     };
     "tre_arma" callExtension ["close", []];
     GVAR(pipeCode) = "0";

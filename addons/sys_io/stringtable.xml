@@ -16,46 +16,46 @@
             <Turkish>TRE Bağlandı</Turkish>
         </Key>
         <Key ID="STR_TRE_sys_io_acreNotConnected">
-            <English>TRE is not connected to TeamSpeak!</English>
-            <Czech>TRE není připojen k TeamSpeaku!</Czech>
-            <French>TRE n'est pas connecté à TeamSpeak !</French>
-            <Spanish>TRE no está connectado al TeamSpeak!</Spanish>
-            <Italian>TRE non è connesso a TeamSpeak!</Italian>
-            <Portuguese>TRE não está conectado ao TeamSpeak!</Portuguese>
-            <Russian>TRE не подключен к TeamSpeak!</Russian>
-            <German>TRE ist nicht mit TeamSpeak verbunden!</German>
-            <Japanese>ACREがTeamSpeakに接続されていません！</Japanese>
-            <Chinese>TRE 尚未與TeamSpeak連接！</Chinese>
-            <Chinesesimp>TRE 没有与TeamSpeak连接！</Chinesesimp>
-            <Turkish>TRE TeamSpeak'e bağlı değil!</Turkish>
+            <English>TRE is not connected to the voice client.</English>
+            <Czech>TRE není připojen k hlasovému klientovi.</Czech>
+            <French>TRE n'est pas connecté au client vocal.</French>
+            <Spanish>TRE no está conectado al cliente de voz.</Spanish>
+            <Italian>TRE non è connesso al client vocale.</Italian>
+            <Portuguese>TRE não está conectado ao cliente de voz.</Portuguese>
+            <Russian>TRE не подключён к голосовому клиенту.</Russian>
+            <German>TRE ist nicht mit dem Sprachclient verbunden.</German>
+            <Japanese>TRE は音声クライアントに接続されていません。</Japanese>
+            <Chinese>TRE 未連線至語音用戶端。</Chinese>
+            <Chinesesimp>TRE 未连接到语音客户端。</Chinesesimp>
+            <Turkish>TRE ses istemcisine bağlı değil.</Turkish>
         </Key>
         <Key ID="STR_TRE_sys_io_noPingReturn">
-            <English>TRE PIPE ERROR: No ping return, attempting to reattach named pipe.</English>
-            <Czech>TRE PIPE ERROR: Žádný ping, pokus o opětovné připojení pojmenovaného potrubí.</Czech>
-            <French>ERREUR DE TUNNEL TRE : Pas de retour ping, tentative de reconnection au tunnel.</French>
-            <Spanish>TRE ERROR TUBERÍA: Sin ping de retorno, intentando recuperar la tubería</Spanish>
-            <Italian>TRE PIPE ERROR: nessun ping di ritorno, tentativo di recuperare la pipe.</Italian>
-            <Portuguese>ERRO DE TÚNEL TRE: Sem ping de retorno, tentando reconectar ao túnel nomeado.</Portuguese>
-            <Russian>ОШИБКА ТУННЕЛЯ TRE: Нет ответного сигнала, попытка повторного подключения</Russian>
-            <German>TRE TUNNELFEHLER: Kein Ping empfangen, versuche Tunnel wieder zu verbinden.</German>
-            <Japanese>TRE PIPE ERROR: 反応が無い為、 命名済みパイプへ再接続を試みます。</Japanese>
-            <Chinese>TRE 管道錯誤：Ping沒有回應，試著掛接在命名的管道重試中。</Chinese>
-            <Chinesesimp>ACRE通信管道错误: 通信无响应, 正在尝试重新连接</Chinesesimp>
-            <Turkish>TRE TÜNEL HATASI:Ping'e cevap dönmedi, isimli tüneli tekrar bağlamaya çalışıyor.</Turkish>
+            <English>TRE voice connection timed out. Reconnecting...</English>
+            <Czech>Hlasové spojení TRE vypršelo. Probíhá opětovné připojení...</Czech>
+            <French>La connexion vocale de TRE a expiré. Reconnexion en cours...</French>
+            <Spanish>La conexión de voz de TRE ha agotado el tiempo de espera. Reconectando...</Spanish>
+            <Italian>La connessione vocale di TRE è scaduta. Riconnessione in corso...</Italian>
+            <Portuguese>A conexão de voz do TRE expirou. Reconectando...</Portuguese>
+            <Russian>Время ожидания голосового соединения TRE истекло. Повторное подключение...</Russian>
+            <German>Zeitüberschreitung der TRE-Sprachverbindung. Verbindung wird wiederhergestellt...</German>
+            <Japanese>TRE の音声接続がタイムアウトしました。再接続しています...</Japanese>
+            <Chinese>TRE 語音連線逾時。正在重新連線...</Chinese>
+            <Chinesesimp>TRE 语音连接超时。正在重新连接...</Chinesesimp>
+            <Turkish>TRE ses bağlantısı zaman aşımına uğradı. Yeniden bağlanıyor...</Turkish>
         </Key>
         <Key ID="STR_TRE_sys_io_recoveredClosedPipe">
-            <English>TRE has recovered from a closed pipe!</English>
-            <Czech>TRE se zotavil ze zavřeného PIPE!</Czech>
-            <French>TRE a pu se reconnecter !</French>
-            <Spanish>TRE se ha recuperado de una tubería previamente rota!</Spanish>
-            <Italian>TRE si è ripreso da un pipe precedentemente chiuso.</Italian>
-            <Portuguese>TRE se recuperou de um túnel fechado!</Portuguese>
-            <Russian>TRE проблема с туннелем устранена!</Russian>
-            <German>TRE hat sich wieder verbunden, weiter gehts.</German>
-            <Japanese>ACREは閉鎖済みパイプから回復しました！</Japanese>
-            <Chinese>TRE 從封閉的管道恢復！</Chinese>
-            <Chinesesimp>ACRE已从关闭的通信管道中成功恢复</Chinesesimp>
-            <Turkish>TRE kapalı tünel hatasından başarıyla kurtuldu!</Turkish>
+            <English>TRE voice connection restored.</English>
+            <Czech>Hlasové spojení TRE bylo obnoveno.</Czech>
+            <French>La connexion vocale de TRE est rétablie.</French>
+            <Spanish>Se ha restablecido la conexión de voz de TRE.</Spanish>
+            <Italian>Connessione vocale di TRE ripristinata.</Italian>
+            <Portuguese>A conexão de voz do TRE foi restabelecida.</Portuguese>
+            <Russian>Голосовое соединение TRE восстановлено.</Russian>
+            <German>Die TRE-Sprachverbindung wurde wiederhergestellt.</German>
+            <Japanese>TRE の音声接続が復旧しました。</Japanese>
+            <Chinese>TRE 語音連線已恢復。</Chinese>
+            <Chinesesimp>TRE 语音连接已恢复。</Chinesesimp>
+            <Turkish>TRE ses bağlantısı yeniden kuruldu.</Turkish>
         </Key>
     </Package>
 </Project>

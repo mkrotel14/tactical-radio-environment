@@ -1,7 +1,7 @@
 #include "script_component.hpp"
 /*
  * Author: ACRE2Team
- * Starts the SQF code to maintain connectivity to the TeamSpeak plugin via the tre_arma extension.
+ * Starts the SQF code that maintains the voice connection through the tre_arma extension.
  *
  * Arguments:
  * None

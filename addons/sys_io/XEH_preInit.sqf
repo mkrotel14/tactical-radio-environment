@@ -17,7 +17,7 @@ if (hasInterface) then {
     DGVAR(connectCount) = 15;
     DGVAR(outbox) = [];
 
-    // Messages from the TeamSpeak plugin and loss of the pipe arrive from the extension's background thread
+    // Voice messages and pipe disconnects arrive from the extension's background thread
     addMissionEventHandler ["ExtensionCallback", {_this call FUNC(handleExtensionCallback)}];
 };
 

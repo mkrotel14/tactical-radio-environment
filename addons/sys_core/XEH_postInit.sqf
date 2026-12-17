@@ -10,10 +10,10 @@
 
 if (!hasInterface) exitWith {};
 
-// Ensure the TeamSpeak plugin handler code is initialized first
+// Initialize the voice connection handler first
 [] call EFUNC(sys_io,startServer);
 
-if (("tre" callExtension "version") == "") then { ERROR_WITH_TITLE("TRE","Plugin not found"); };
+if (("tre" callExtension "version") == "") then { ERROR_WITH_TITLE("TRE","Arma extension not found"); };
 
 ["handleGetClientID", FUNC(handleGetClientID)] call EFUNC(sys_rpc,addProcedure);
 ["handleGetPluginVersion", FUNC(handleGetPluginVersion)] call EFUNC(sys_rpc,addProcedure);
@@ -166,7 +166,7 @@ if (getClientStateNumber < 10) then { // Check before game has started (in brief
             ["setSoundSystemMasterOverride", [0]] call EFUNC(sys_rpc,callRemoteProcedure);
             [_this select 1] call CBA_fnc_removePerFrameHandler;
         } else {
-            // Keep calling incase TRE is not connected to TeamSpeak
+            // Retry while the voice connection is unavailable
             ["setSoundSystemMasterOverride", [1]] call EFUNC(sys_rpc,callRemoteProcedure);
         };
     }, 0, []] call CBA_fnc_addPerFrameHandler;

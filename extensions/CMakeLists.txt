@@ -9,8 +9,42 @@ option(USE_STATIC_LINKING "USE_STATIC_LINKING" ON)
 # Test build: separate pipe names (never meets a real game or TeamSpeak), outputs stay in the build folder
 # instead of being copied into the mod, and the test tools in tests/ are built.
 option(TRE_TEST_BUILD "Build for the automated tests" OFF)
+option(TRE_RR_ONLY "Build only the Windows x64 Arma client DLLs for the Linux RR candidate" OFF)
 
 set(CMAKE_BUILD_TYPE "RelWithDebInfo")
+set(TRE_RR_BUILD_RESOURCE "")
+
+if(TRE_RR_ONLY)
+    if(TRE_TEST_BUILD OR NOT USE_STATIC_LINKING)
+        message(FATAL_ERROR "TRE_RR_ONLY requires release pipes and the static Windows CRT (no TRE_TEST_BUILD)")
+    endif()
+    string(TOLOWER "${MSVC_CXX_ARCHITECTURE_ID}" TRE_RR_ARCH)
+    if(NOT WIN32 OR NOT MSVC OR NOT TRE_RR_ARCH STREQUAL "x64")
+        message(FATAL_ERROR "TRE_RR_ONLY requires x64 MSVC-compatible C++ tools, Windows SDK and static CRT")
+    endif()
+    set(USE_64BIT_BUILD ON)
+    if(CMAKE_CONFIGURATION_TYPES)
+        set(CMAKE_CONFIGURATION_TYPES RelWithDebInfo)
+    endif()
+
+    find_package(Git REQUIRED)
+    execute_process(COMMAND "${GIT_EXECUTABLE}" rev-parse --verify HEAD
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" OUTPUT_VARIABLE TRE_RR_SOURCE_COMMIT
+        OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE TRE_RR_GIT_RESULT)
+    string(LENGTH "${TRE_RR_SOURCE_COMMIT}" TRE_RR_SOURCE_COMMIT_LENGTH)
+    if(NOT TRE_RR_GIT_RESULT STREQUAL "0" OR NOT TRE_RR_SOURCE_COMMIT_LENGTH EQUAL 40
+       OR NOT TRE_RR_SOURCE_COMMIT MATCHES "^[0-9a-f]+$")
+        message(FATAL_ERROR "TRE_RR_ONLY requires a Git source revision")
+    endif()
+    execute_process(COMMAND "${GIT_EXECUTABLE}" --no-optional-locks status --porcelain --untracked-files=normal
+        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}" OUTPUT_VARIABLE TRE_RR_GIT_STATUS
+        RESULT_VARIABLE TRE_RR_GIT_RESULT)
+    if(NOT TRE_RR_GIT_RESULT STREQUAL "0" OR NOT TRE_RR_GIT_STATUS STREQUAL "")
+        message(FATAL_ERROR "TRE_RR_ONLY requires a clean source checkout; configure in an external build directory")
+    endif()
+    string(RANDOM LENGTH 32 ALPHABET "0123456789abcdef" TRE_RR_BUILD_ID)
+    set(TRE_RR_BUILD_RESOURCE "VALUE \"PrivateBuild\", \"TRE rr-only-x64 ${TRE_RR_SOURCE_COMMIT} ${TRE_RR_BUILD_ID}\"")
+endif()
 
 # X3DAudio comes from the Windows SDK (XAudio2 2.9, part of Windows 10 and later); the old DirectX SDK is not needed
 
@@ -34,7 +68,7 @@ if(USE_64BIT_BUILD)
     message("INFO: Building 64-bit projects")
     set(ACRE_ARCH "x64")
     set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/build/win64/")
-    if(TRE_TEST_BUILD)
+    if(TRE_TEST_BUILD OR TRE_RR_ONLY)
         set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/")
     endif()
 else()
@@ -87,6 +121,18 @@ endif()
 
 include_directories(src/ACRE2Shared)
 include_directories(src/ACRE2Core)
+
+if(TRE_RR_ONLY)
+    add_subdirectory(src/ACRE2Arma EXCLUDE_FROM_ALL)
+    set(TRE_RR_STAGE "${CMAKE_BINARY_DIR}/rr-client")
+    add_custom_target(tre-rr-client ALL
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${TRE_RR_STAGE}"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:Arma2TS> "${TRE_RR_STAGE}/tre_arma_x64.dll"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:acre> "${TRE_RR_STAGE}/tre_x64.dll"
+        DEPENDS Arma2TS acre
+        VERBATIM)
+    return()
+endif()
 
 # ACRE2 Core Functionality
 add_subdirectory(src/ACRE2Shared)

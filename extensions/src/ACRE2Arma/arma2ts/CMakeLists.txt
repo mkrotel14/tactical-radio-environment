@@ -18,7 +18,7 @@ else()
     set(FINAL_DLL_NAME tre_arma.dll)
 endif()
 
-if(NOT TRE_TEST_BUILD)
+if(NOT TRE_TEST_BUILD AND NOT TRE_RR_ONLY)
     add_custom_command(TARGET ${ACRE_NAME} POST_BUILD
         # Copy DLL to root
         COMMAND ${CMAKE_COMMAND} -E copy $<TARGET_FILE:${ACRE_NAME}> ${PROJECT_SOURCE_DIR}/../${FINAL_DLL_NAME}

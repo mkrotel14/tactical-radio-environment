@@ -20,8 +20,3 @@ class CfgPatches {
 class CfgAcreWorlds {
 
 };
-
-
-// THIS IS A MASSIVE ANNOYING HACK BUT ITS THE ONLY RELIABLE WAY TO DO THIS
-// AND NOT GET GRAPHICAL GLITCHES WITH FULLSCREEN IF THERE IS AN ERROR!
-tooltipDelay = "call compile preprocessFileLineNumbers  ""z\tre\addons\sys_core\steam_boot.sqf""; 0;";
